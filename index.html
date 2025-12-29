@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Romance ❤️</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:white;
+  font-family:'Inter',sans-serif;
+  overflow:hidden;
+}
+.font-romance{font-family:'Dancing Script',cursive;}
+.neon{text-shadow:0 0 10px #ff2f92,0 0 20px #ff2f92;}
+.glass{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.2);
+}
+.hidden{display:none;}
+.fade{animation:fade 1.2s ease forwards;}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+canvas{position:fixed;inset:0;pointer-events:none;}
+</style>
+</head>
+
+<body class="flex items-center justify-center h-screen text-center">
+
+<canvas id="fireworks"></canvas>
+
+<div id="screen1" class="fade">
+  <h1 class="text-5xl font-romance neon mb-6">Hey ❤️</h1>
+  <p class="text-lg mb-8">I made something special for you…</p>
+  <button onclick="nextScreen()" class="px-6 py-3 rounded-xl glass neon">
+    Continue ✨
+  </button>
+</div>
+
+<div id="screen2" class="hidden fade">
+  <h2 class="text-4xl font-romance neon mb-6">Just wait…</h2>
+  <p class="text-xl">Something beautiful is coming 💫</p>
+</div>
+
+<div id="screen3" class="hidden fade">
+  <h2 class="text-4xl font-romance neon mb-6">This is for you 💖</h2>
+
+  <video
+    src="lv_0_20251228215859 (1).mp4"
+    autoplay
+    controls
+    class="mx-auto rounded-xl border border-pink-500 max-w-[90vw] max-h-[70vh]">
+  </video>
+</div>
+<script>
+function nextScreen(){
+  document.getElementById("screen1").classList.add("hidden");
+  document.getElementById("screen2").classList.remove("hidden");
+
+  setTimeout(()=>{
+    document.getElementById("screen2").classList.add("hidden");
+    document.getElementById("screen3").classList.remove("hidden");
+    startFireworks();
+  },3000);
+}
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+
+function startFireworks(){
+  setInterval(()=>{
+    for(let i=0;i<50;i++){
+      particles.push({
+        x:canvas.width/2,
+        y:canvas.height/2,
+        vx:(Math.random()-0.5)*6,
+        vy:(Math.random()-0.5)*6,
+        life:100
+      });
+    }
+  },700);
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,i)=>{
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.life--;
+    ctx.fillStyle="rgba(255,47,146,0.8)";
+    ctx.fillRect(p.x,p.y,3,3);
+    if(p.life<=0)particles.splice(i,1);
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+onresize=()=>{
+  canvas.width=innerWidth;
+  canvas.height=innerHeight;
+};
+</script>
+
+</body>
+</html>
